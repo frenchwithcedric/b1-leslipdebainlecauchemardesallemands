@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="fr" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>French with Cédric - Le slip de bain, le cauchemar des Allemands (FLE B1)</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Google Fonts: Outfit / Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              navy: '#1B3A5C',
+              terracotta: '#D85A30',
+              sage: '#8C9A8B',
+              cream: '#F7F3EC',
+              darknavy: '#102338',
+              accent: '#E66C45',
+              lightSage: '#EBF0EB'
+            }
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            display: ['Outfit', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #F7F3EC;
+      color: #102338;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F7F3EC;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #8C9A8B;
+      border-radius: 4px;
+    }
+
+    .highlight-vocab {
+      background-color: #fde68a;
+      color: #92400e;
+      padding: 0.15rem 0.35rem;
+      border-radius: 0.25rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background-color: #1B3A5C;
+      color: #ffffff;
+      border-bottom: 3px solid #D85A30;
+    }
+
+    .subtab-btn.active {
+      background-color: #D85A30;
+      color: #ffffff;
+    }
+  </style>
+</head>
+
+<body class="flex flex-col min-h-screen">
+
+  <!-- HEADER -->
+  <header class="bg-brand-navy text-white shadow-lg sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        
+        <!-- Brand Title & Badge -->
+        <div class="flex items-center space-x-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="font-display font-bold text-xl sm:text-2xl tracking-tight text-white">French with Cedric</h1>
+              <span class="bg-brand-terracotta text-white font-bold text-xs px-2.5 py-0.5 rounded-md border border-brand-cream/20 shadow-sm">
+                B1
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-brand-cream/80 font-medium">
+              Je comprends une vidéo : Le slip de bain, le cauchemar des Allemands
+            </p>
+          </div>
+        </div>
+
+        <!-- Global Score & Progress Bar -->
+        <div class="flex items-center justify-between md:justify-end gap-4 bg-brand-darknavy/60 px-4 py-2 rounded-xl border border-white/10">
+          <div class="text-right">
+            <div class="text-xs text-brand-sage uppercase font-bold tracking-wider">Score Global</div>
+            <div class="text-lg sm:text-xl font-extrabold text-brand-cream flex items-center justify-end gap-1">
+              <span id="global-score-display" class="text-brand-terracotta">0</span>
+              <span class="text-xs text-gray-400">/ 100 pts</span>
+            </div>
+          </div>
+          
+          <div class="w-24 sm:w-32 bg-gray-700/60 h-3 rounded-full overflow-hidden p-0.5 border border-white/10">
+            <div id="global-progress-bar" class="bg-gradient-to-r from-brand-sage to-brand-terracotta h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+
+          <button onclick="openLeaderboardModal()" class="bg-brand-sage/20 hover:bg-brand-sage/40 text-brand-cream p-2 rounded-lg transition-colors text-sm" title="Voir le classement">
+            <i class="fas fa-trophy text-amber-400"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- MAIN NAVIGATION TABS -->
+    <nav class="bg-brand-darknavy/90 text-brand-cream border-t border-white/5 overflow-x-auto">
+      <div class="max-w-7xl mx-auto flex whitespace-nowrap px-2 sm:px-6">
+        <button onclick="switchTab('tab-video')" id="btn-tab-video" class="tab-btn active px-4 sm:px-6 py-3 font-semibold text-xs sm:text-sm flex items-center gap-2 transition-all">
+          <i class="fas fa-play-circle text-brand-terracotta"></i> 1. Vidéo
+        </button>
+        <button onclick="switchTab('tab-dialogue')" id="btn-tab-dialogue" class="tab-btn px-4 sm:px-6 py-3 font-semibold text-xs sm:text-sm flex items-center gap-2 transition-all">
+          <i class="fas fa-file-alt"></i> 2. Dialogue
+        </button>
+        <button onclick="switchTab('tab-comprehension')" id="btn-tab-comprehension" class="tab-btn px-4 sm:px-6 py-3 font-semibold text-xs sm:text-sm flex items-center gap-2 transition-all">
+          <i class="fas fa-question-circle"></i> 3. Compréhension
+        </button>
+        <button onclick="switchTab('tab-jeux')" id="btn-tab-jeux" class="tab-btn px-4 sm:px-6 py-3 font-semibold text-xs sm:text-sm flex items-center gap-2 transition-all">
+          <i class="fas fa-gamepad text-amber-400"></i> 4. Jeux & Vocabulaire
+        </button>
+        <button onclick="switchTab('tab-debat')" id="btn-tab-debat" class="tab-btn px-4 sm:px-6 py-3 font-semibold text-xs sm:text-sm flex items-center gap-2 transition-all">
+          <i class="fas fa-comments text-brand-sage"></i> 5. Aller plus loin
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- ========================================== -->
+    <!-- TAB 1: VIDEO -->
+    <!-- ========================================== -->
+    <section id="tab-video" class="tab-content space-y-6">
+      <div class="bg-white p-6 rounded-2xl shadow-md border border-gray-200/80">
+        <h2 class="text-2xl sm:text-3xl font-display font-bold text-brand-navy mb-2 flex items-center gap-3">
+          <i class="fas fa-film text-brand-terracotta"></i>
+          <span>Visionnage de la vidéo</span>
+        </h2>
+        <p class="text-sm sm:text-base text-gray-600 leading-relaxed mb-6">
+          Regarde attentivement la vidéo ci-dessous et découvre l'anecdote de Julian qui a vécu une histoire étrange avec son maillot de bain pendant les vacances.
+        </p>
+
+        <!-- Responsive Video Wrapper -->
+        <div class="relative w-full rounded-xl overflow-hidden shadow-xl bg-black aspect-video max-w-4xl mx-auto border-4 border-brand-navy/10">
+          <iframe 
+            class="absolute top-0 left-0 w-full h-full"
+            src="https://www.youtube-nocookie.com/embed/zbWRhnSpgaY?rel=0" 
+            title="Le slip de bain, le cauchemar des Allemands"
+            frameborder="0" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+          </iframe>
+        </div>
+
+        <!-- Video Footer Action Links -->
+        <div class="mt-8 pt-6 border-t border-gray-100 flex flex-col sm:flex-row items-center justify-between gap-4 max-w-4xl mx-auto">
+          <a 
+            href="https://youtu.be/zbWRhnSpgaY?si=Xv1KVJnaiq59U_Fu" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 text-brand-navy hover:text-brand-terracotta font-semibold text-sm transition-colors group">
+            <i class="fab fa-youtube text-red-600 text-lg group-hover:scale-110 transition-transform"></i>
+            <span>Ouvrir la vidéo directement sur YouTube</span>
+            <i class="fas fa-external-link-alt text-xs"></i>
+          </a>
+
+          <button 
+            onclick="switchTab('tab-dialogue')" 
+            class="w-full sm:w-auto bg-brand-terracotta hover:bg-brand-accent text-white font-bold px-6 py-3 rounded-xl shadow-md transition-all flex items-center justify-center gap-2 group">
+            <span>Lire le dialogue</span>
+            <i class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 2: DIALOGUE -->
+    <!-- ========================================== -->
+    <section id="tab-dialogue" class="tab-content hidden space-y-6">
+      <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-md border border-gray-200/80 max-w-4xl mx-auto">
+        
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-gray-100">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-display font-bold text-brand-navy flex items-center gap-3">
+              <i class="fas fa-quote-left text-brand-terracotta"></i>
+              <span>Retranscription de la vidéo</span>
+            </h2>
+            <p class="text-sm sm:text-base text-gray-600 mt-1">Lis le texte ci-dessous pour bien tout comprendre.</p>
+          </div>
+
+          <button 
+            id="toggle-highlight-btn" 
+            onclick="toggleVocabularyHighlight()" 
+            class="bg-brand-sage/20 hover:bg-brand-sage/30 text-brand-navy font-semibold px-4 py-2.5 rounded-xl text-sm transition-all flex items-center gap-2 border border-brand-sage/30 self-start sm:self-auto">
+            <i class="fas fa-highlighter text-amber-600"></i>
+            <span id="highlight-btn-text">Surligner le vocabulaire clé</span>
+          </button>
+        </div>
+
+        <div id="transcript-body" class="prose prose-slate max-w-none text-gray-700 leading-relaxed text-base sm:text-lg space-y-4 py-6 font-normal">
+          <!-- Populated dynamically via JS -->
+        </div>
+
+        <div class="pt-6 border-t border-gray-100 flex justify-end">
+          <button 
+            onclick="switchTab('tab-comprehension')" 
+            class="bg-brand-terracotta hover:bg-brand-accent text-white font-bold px-6 py-3 rounded-xl shadow-md transition-all flex items-center gap-2 group">
+            <span>Accéder au questionnaire de compréhension</span>
+            <i class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 3: COMPREHENSION -->
+    <!-- ========================================== -->
+    <section id="tab-comprehension" class="tab-content hidden space-y-6">
+      <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-md border border-gray-200/80 max-w-4xl mx-auto">
+        
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-gray-100">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-display font-bold text-brand-navy flex items-center gap-3">
+              <i class="fas fa-question-circle text-brand-terracotta"></i>
+              <span>Questionnaire de compréhension</span>
+            </h2>
+            <p class="text-sm sm:text-base text-gray-600 mt-1">
+              Réponds aux 8 questions sélectionnées. Tu gagnes 5 points par bonne réponse !
+            </p>
+          </div>
+
+          <button 
+            onclick="generateQuizSet()" 
+            class="bg-brand-navy hover:bg-brand-darknavy text-white px-4 py-2.5 rounded-xl text-sm font-semibold transition-all flex items-center gap-2 self-start sm:self-auto shadow-sm">
+            <i class="fas fa-sync-alt"></i>
+            <span>Nouvelles questions</span>
+          </button>
+        </div>
+
+        <!-- Quiz Container -->
+        <div id="quiz-questions-list" class="space-y-8">
+          <!-- Dynamically inserted questions -->
+        </div>
+
+        <div id="quiz-footer" class="mt-8 p-4 bg-brand-cream rounded-xl border border-brand-sage/30 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="text-sm font-medium text-brand-navy">
+            <span id="quiz-answered-count">0</span> / 8 questions répondues
+          </div>
+          <button 
+            onclick="switchTab('tab-jeux')" 
+            class="bg-brand-terracotta hover:bg-brand-accent text-white font-bold px-6 py-2.5 rounded-xl shadow transition-all flex items-center gap-2">
+            <span>Passer aux Jeux & Vocabulaire</span>
+            <i class="fas fa-arrow-right"></i>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 4: JEUX & VOCABULAIRE -->
+    <!-- ========================================== -->
+    <section id="tab-jeux" class="tab-content hidden space-y-6">
+      <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-md border border-gray-200/80 max-w-5xl mx-auto">
+        
+        <div class="mb-6">
+          <h2 class="text-2xl sm:text-3xl font-display font-bold text-brand-navy flex items-center gap-3">
+            <i class="fas fa-gamepad text-brand-terracotta"></i>
+            <span>Jeux & Vocabulaire</span>
+          </h2>
+          <p class="text-sm sm:text-base text-gray-600 mt-1">
+            Entraîne-toi à maîtriser le vocabulaire de la vidéo grâce à ces mini-jeux ludiques !
+          </p>
+        </div>
+
+        <!-- SUB-TABS NAVIGATION -->
+        <div class="flex flex-wrap gap-2 mb-8 border-b border-gray-200 pb-3">
+          <button onclick="switchSubGame('matching')" id="btn-subgame-matching" class="subtab-btn active px-4 py-2 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center gap-2">
+            <i class="fas fa-link"></i> 1. Associer Mots & Définitions
+          </button>
+          <button onclick="switchSubGame('fillblank')" id="btn-subgame-fillblank" class="subtab-btn bg-gray-100 hover:bg-gray-200 text-brand-navy px-4 py-2 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center gap-2">
+            <i class="fas fa-pen"></i> 2. Compléter la phrase
+          </button>
+          <button onclick="switchSubGame('tf')" id="btn-subgame-tf" class="subtab-btn bg-gray-100 hover:bg-gray-200 text-brand-navy px-4 py-2 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center gap-2">
+            <i class="fas fa-check-double"></i> 3. Vrai ou Faux ?
+          </button>
+          <button onclick="switchSubGame('lexique')" id="btn-subgame-lexique" class="subtab-btn bg-brand-navy text-white hover:bg-brand-darknavy px-4 py-2 rounded-xl font-bold text-xs sm:text-sm transition-all flex items-center gap-2">
+            <i class="fas fa-book-open text-amber-300"></i> Lexique & Audio
+          </button>
+        </div>
+
+        <!-- SUB-GAME 1: MATCHING -->
+        <div id="subgame-matching" class="subgame-panel space-y-6">
+          <div class="bg-brand-cream/60 p-4 rounded-xl border border-brand-sage/30">
+            <p class="text-sm font-semibold text-brand-navy">
+              <i class="fas fa-info-circle text-brand-terracotta mr-1"></i>
+              Consigne : Clique sur un mot à gauche, puis clique sur la définition correspondante à droite !
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="space-y-3">
+              <h3 class="font-bold text-brand-navy text-sm uppercase tracking-wide">Mots</h3>
+              <div id="matching-words-container" class="space-y-2"></div>
+            </div>
+
+            <div class="space-y-3">
+              <h3 class="font-bold text-brand-navy text-sm uppercase tracking-wide">Définitions</h3>
+              <div id="matching-defs-container" class="space-y-2"></div>
+            </div>
+          </div>
+          
+          <div id="matching-feedback" class="min-h-[2.5rem] flex items-center justify-center font-bold text-sm text-center"></div>
+        </div>
+
+        <!-- SUB-GAME 2: FILL IN THE BLANK -->
+        <div id="subgame-fillblank" class="subgame-panel hidden space-y-6">
+          <div class="bg-brand-cream/60 p-4 rounded-xl border border-brand-sage/30">
+            <p class="text-sm font-semibold text-brand-navy">
+              <i class="fas fa-info-circle text-brand-terracotta mr-1"></i>
+              Consigne : Choisis le bon mot dans le menu déroulant pour compléter chaque phrase sur l'histoire.
+            </p>
+          </div>
+
+          <div id="fillblank-questions-container" class="space-y-4"></div>
+        </div>
+
+        <!-- SUB-GAME 3: TRUE OR FALSE -->
+        <div id="subgame-tf" class="subgame-panel hidden space-y-6">
+          <div class="bg-brand-cream/60 p-4 rounded-xl border border-brand-sage/30">
+            <p class="text-sm font-semibold text-brand-navy">
+              <i class="fas fa-info-circle text-brand-terracotta mr-1"></i>
+              Consigne : Indique si les affirmations suivantes sont Vraies ou Fausses en observant le mot en gras.
+            </p>
+          </div>
+
+          <div id="tf-questions-container" class="space-y-4"></div>
+        </div>
+
+        <!-- SUB-GAME 4: LEXICON & PRONUNCIATION -->
+        <div id="subgame-lexique" class="subgame-panel hidden space-y-6">
+          <div class="bg-brand-navy text-white p-5 rounded-xl shadow-inner flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div>
+              <h3 class="text-lg font-bold font-display text-white">Dictionnaire & Prononciation du vocabulaire</h3>
+              <p class="text-xs text-brand-cream/80">Retrouve les 22 mots clés de l'activité classés par ordre alphabétique avec leur phonétique (API) et leur écoute vocale.</p>
+            </div>
+            <div class="text-xs bg-brand-terracotta px-3 py-1.5 rounded-lg font-bold">22 entrées</div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="lexique-grid"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 5: ALLER PLUS LOIN (DEBAT) -->
+    <!-- ========================================== -->
+    <section id="tab-debat" class="tab-content hidden space-y-6">
+      <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-md border border-gray-200/80 max-w-4xl mx-auto">
+        <div class="border-b border-gray-100 pb-4 mb-6">
+          <h2 class="text-2xl sm:text-3xl font-display font-bold text-brand-navy flex items-center gap-3">
+            <i class="fas fa-comments text-brand-terracotta"></i>
+            <span>Activité d'expression & réflexion</span>
+          </h2>
+          <p class="text-sm sm:text-base text-gray-600 mt-1">
+            Réponds aux questions dans les commentaires pour nous partager ton expérience !
+          </p>
+        </div>
+
+        <div class="space-y-4">
+          <div class="p-4 rounded-xl bg-brand-cream/80 border border-brand-sage/20 flex gap-4 items-start">
+            <div class="w-8 h-8 rounded-full bg-brand-navy text-white flex items-center justify-center font-bold text-sm shrink-0 mt-0.5">1</div>
+            <p class="text-gray-800 font-medium text-base sm:text-lg">Et toi, est-ce que tu aimes aller à la plage ou à la piscine ? Quelle(s) activité(s) aimes-tu y faire ?</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-brand-cream/80 border border-brand-sage/20 flex gap-4 items-start">
+            <div class="w-8 h-8 rounded-full bg-brand-navy text-white flex items-center justify-center font-bold text-sm shrink-0 mt-0.5">2</div>
+            <p class="text-gray-800 font-medium text-base sm:text-lg">Quelle tenue portes-tu en général quand tu y vas ?</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-brand-cream/80 border border-brand-sage/20 flex gap-4 items-start">
+            <div class="w-8 h-8 rounded-full bg-brand-navy text-white flex items-center justify-center font-bold text-sm shrink-0 mt-0.5">3</div>
+            <p class="text-gray-800 font-medium text-base sm:text-lg">Comprends-tu la réaction du maître-nageur ? Pourquoi ?</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-brand-cream/80 border border-brand-sage/20 flex gap-4 items-start">
+            <div class="w-8 h-8 rounded-full bg-brand-navy text-white flex items-center justify-center font-bold text-sm shrink-0 mt-0.5">4</div>
+            <p class="text-gray-800 font-medium text-base sm:text-lg">Est-ce que c'est important de respecter des règles d'hygiène à la piscine ? Pourquoi ?</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-brand-cream/80 border border-brand-sage/20 flex gap-4 items-start">
+            <div class="w-8 h-8 rounded-full bg-brand-navy text-white flex items-center justify-center font-bold text-sm shrink-0 mt-0.5">5</div>
+            <p class="text-gray-800 font-medium text-base sm:text-lg">Si une personne ne respecte ces règles, qu'est-ce que tu lui dirais ?</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-brand-cream/80 border border-brand-sage/20 flex gap-4 items-start">
+            <div class="w-8 h-8 rounded-full bg-brand-navy text-white flex items-center justify-center font-bold text-sm shrink-0 mt-0.5">6</div>
+            <p class="text-gray-800 font-medium text-base sm:text-lg">Julian Schreiber explique une différence entre son pays et la France. Et toi, as-tu déjà vécu des différences culturelles ? Décris-en une.</p>
+          </div>
+        </div>
+
+        <div class="mt-8 p-6 bg-brand-navy text-white rounded-2xl shadow-lg flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="space-y-1">
+            <h4 class="font-bold text-lg">Prêt à soumettre ton score final ?</h4>
+            <p class="text-xs text-brand-cream/80">Inscris ton prénom au classement général de French with Cédric !</p>
+          </div>
+          <button 
+            onclick="openLeaderboardModal()" 
+            class="bg-brand-terracotta hover:bg-brand-accent text-white font-bold px-6 py-3 rounded-xl shadow transition-all whitespace-nowrap">
+            <i class="fas fa-trophy mr-2"></i> Voir / Saisir mon prénom
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- LEADERBOARD MODAL -->
+  <div id="leaderboard-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-gray-200 relative">
+      <button onclick="closeLeaderboardModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 text-lg">
+        <i class="fas fa-times"></i>
+      </button>
+
+      <div class="text-center mb-6">
+        <div class="w-12 h-12 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center mx-auto mb-3 text-xl font-bold">
+          <i class="fas fa-trophy"></i>
+        </div>
+        <h3 class="text-xl font-bold font-display text-brand-navy">Tableau des Champions</h3>
+        <p class="text-xs text-gray-500 mt-1">Ton score actuel : <strong id="modal-score-val" class="text-brand-terracotta">0</strong> / 100 pts</p>
+      </div>
+
+      <!-- Save Form -->
+      <div class="mb-6 bg-brand-cream p-4 rounded-xl border border-brand-sage/30">
+        <label class="block text-xs font-bold text-brand-navy uppercase mb-2">Enregistre ton prénom</label>
+        <div class="flex gap-2">
+          <input 
+            type="text" 
+            id="player-name-input" 
+            placeholder="Ton prénom (ex: Lucas)" 
+            class="w-full px-3 py-2 rounded-lg border border-gray-300 text-sm focus:outline-none focus:border-brand-navy">
+          <button 
+            onclick="savePlayerScore()" 
+            class="bg-brand-terracotta hover:bg-brand-accent text-white font-bold px-4 py-2 rounded-lg text-sm transition-all whitespace-nowrap">
+            Sauvegarder
+          </button>
+        </div>
+      </div>
+
+      <!-- Scoreboard Table -->
+      <div class="space-y-2 max-h-48 overflow-y-auto pr-1" id="leaderboard-list"></div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-brand-darknavy text-brand-cream/70 text-xs py-4 border-t border-white/10 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <div>
+        © French with Cédric - Tous droits réservés.
+      </div>
+      <div>
+        Activité pour allophone - B1
+      </div>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    // TRANSCRIPT DATA
+    const TRANSCRIPT_TEXT = `Cher Carambolage,
+Je viens de passer 15 jours en France avec ma famille sur un terrain de camping en Provence. Les vacances étaient vraiment super malgré un épisode déconcertant tout au début.
+
+Juste avant de partir, on s’était tous acheté de nouveaux maillots, des shorts de bain trop cools et bien larges. À peine arrivés, on a eu envie de piquer une tête et hop, direction la piscine.
+
+Mais c’était compter sans le maître-nageur qui nous a barré la route. Désignant d’un doigt menaçant nos shorts de bain, puis un panneau. Sur le panneau, un short long et large barré d’une croix rouge et un slip de bain court et moulant entouré de vert. Lui-même portait un modèle très près du corps.
+
+Fallait-il en déduire qu’on ne pouvait pas aller se baigner avec nos beaux maillots tout neufs ? Devant nos mines dépitées, le maître-nageur nous a envoyés à la réception où l’on pouvait acheter des maillots moulants. Tous plus ringards les uns que les autres.
+
+C’est la réceptionniste qui nous a finalement expliqué le pourquoi du comment. Elle a appelé son fils qui jouait au foot et nous a montré son maillot, son bermuda raide de crasse. Ah d’accord, on nous excluait pour des raisons d’hygiène. Les garçons traînent trop souvent toute la journée en bermuda. Saleté et germes s’accumulent et ils ne se changent pas forcément avant de sauter dans la piscine.
+
+Nous avons donc acheté ces petits slips de bain ridicules et le fils de la réceptionniste n’a pas pu s’empêcher de ricaner en voyant nos nouvelles acquisitions. Il nous a expliqué qu’ici en France on appelait ça « moule-bite ». C’est drôle non ?
+
+Nous, on lui a appris le mot allemand « Eierquetscher », littéralement serre ou écrase-couille.
+
+Je me dis qu’on n’est pas les premiers à s’étonner de l’interdiction du bermuda dans les piscines françaises. Je me trompe ?
+
+Cordialement,
+Julian Schreiber.`;
+
+    // 21 QUESTIONS BANK
+    const QUESTION_BANK = [
+      { text: "Où la famille passe-t-elle ses vacances ?", options: ["Dans un hôtel à Paris", "Sur un terrain de camping en France", "À la plage en Provence"], correctIndex: 1 },
+      { text: "Combien de temps durent les vacances de la famille ?", options: ["15 jours", "50 jours", "5 jours"], correctIndex: 0 },
+      { text: "Les vacances étaient mauvaises du début à la fin.", options: ["Vrai", "Faux"], correctIndex: 1 },
+      { text: "Qu'est-ce que la famille a acheté juste avant de partir ?", options: ["Des slips de bain", "Des shorts de bain", "Des bermudas"], correctIndex: 1 },
+      { text: "Dès leur arrivée, où la famille veut-elle aller ?", options: ["Au restaurant", "À la plage", "À la piscine"], correctIndex: 2 },
+      { text: "La famille peut entrer directement dans la piscine sans problème.", options: ["Vrai", "Faux"], correctIndex: 1 },
+      { text: "Qui bloque l'entrée de la piscine ?", options: ["Le directeur du camping", "Le maître-nageur", "La réceptionniste"], correctIndex: 1 },
+      { text: "Comment le maître-nageur montre-t-il l'interdiction ?", options: ["Il parle très fort", "Il donne un document à lire", "Il pointe un doigt et montre un panneau"], correctIndex: 2 },
+      { text: "Sur le panneau, quelle est la couleur autour du short de bain long et large ?", options: ["Vert", "Rouge", "Bleu"], correctIndex: 1 },
+      { text: "Quel type de maillot de bain est entouré de vert sur le panneau ?", options: ["Un bermuda long", "Un slip de bain court", "Un slip de bain long"], correctIndex: 1 },
+      { text: "Le maître-nageur porte lui-même un maillot très près du corps.", options: ["Vrai", "Faux"], correctIndex: 0 },
+      { text: "Le maitre nageur conseille d'aller à un endroit. Où ?", options: ["À la réception du camping", "Au supermarché de la ville", "À la plage"], correctIndex: 0 },
+      { text: "Que peut-on acheter à la réception ?", options: ["Des bermudas courts", "Des maillots près du corps", "Des shorts de bain de marque"], correctIndex: 1 },
+      { text: "Que pense l'auteur des maillots vendus à la réception ?", options: ["Ils sont très modernes", "Ils sont démodés", "Ils sont trop chers"], correctIndex: 1 },
+      { text: "Qui explique finalement la règle de la piscine ?", options: ["Le maître-nageur", "La réceptionniste", "Le père de famille"], correctIndex: 1 },
+      { text: "Comment est le bermuda du fils de la réceptionniste ?", options: ["Très propre", "Très sale", "Neuf", "Mouillé"], correctIndex: 1 },
+      { text: "Pour quelle raison principale le bermuda est-il interdit à la piscine ?", options: ["Pour des raisons de style", "Pour des raisons de sécurité", "Pour des raisons d'hygiène"], correctIndex: 2 },
+      { text: "Pourquoi le bermuda pose-t-il un problème ?", options: ["Les garçons apportent de la saleté dans l'eau à cause du bermuda", "Les garçons respectent trop les règles d'hygiène", "Les filles ne peuvent pas en porter, cela évite les discriminations"], correctIndex: 0 },
+      { text: "La famille refuse d'acheter les slips de bain moulants.", options: ["Vrai", "Faux"], correctIndex: 1 },
+      { text: "Que fait le fils de la réceptionniste en voyant leurs nouveaux maillots ?", options: ["Il pleure", "Il rigole", "Il veut acheter un maillot aussi"], correctIndex: 1 },
+      { text: "Quelle est l'origine du télespectateur qui raconte cette histoire ?", options: ["Il est anglais", "Il est allemand", "Il est suisse"], correctIndex: 1 }
+    ];
+
+    // MATCHING GAME ITEMS
+    const MATCHING_ITEMS = [
+      { word: "un maillot de bain", def: "Vêtement imperméable porté pour se baigner." },
+      { word: "un slip de bain", def: "Maillot de bain masculin très court et étroit, sans jambes." },
+      { word: "un bermuda", def: "Short assez long qui arrive juste au-dessus du genou." },
+      { word: "un short de bain", def: "Vêtement de baignade masculin, ample et plus long qu'un slip." },
+      { word: "un modèle près du corps", def: "Vêtement bien ajusté qui épouse la forme de la morphologie." },
+      { word: "un maillot ridicule", def: "Vêtement de baignade très bizarre qui fait rire les autres." },
+      { word: "un maillot neuf", def: "Vêtement de baignade très récent, jamais utilisé auparavant." }
+    ];
+
+    // FILL IN THE BLANK ITEMS
+    const FILL_BLANK_ITEMS = [
+      { sentence: "Le ____ surveille le bassin et fait respecter le règlement de la piscine.", target: "maître-nageur", options: ["maître-nageur", "réceptionniste", "campeur"] },
+      { sentence: "Devant l'entrée, un ____ indique clairement que les shorts de bain sont interdits.", target: "panneau", options: ["panneau", "ballon", "diplôme"] },
+      { sentence: "Les garçons apportent de la ____ de l'extérieur en gardant leur bermuda toute la journée.", target: "saleté", options: ["saleté", "propreté", "peinture"] },
+      { sentence: "Le garçon n'a pas pu s'empêcher de ____ en voyant leurs slips moulants.", target: "ricaner", options: ["ricaner", "pleurer", "sauter"] },
+      { sentence: "Julian se demande si d'autres personnes ont pu se ____ sur les règles de la piscine.", target: "tromper", options: ["tromper", "baigner", "changer"] }
+    ];
+
+    // TRUE OR FALSE ITEMS
+    const TF_ITEMS = [
+      { text: "Sur un <strong>terrain de camping</strong>, on trouve des hébergements de vacances en plein air comme des tentes ou mobil-homes.", answer: true, explain: "C'est exact, un terrain de camping est un lieu d'accueil en plein air." },
+      { text: "Un <strong>maillot ringard</strong> est un maillot très élégant, moderne et à la mode.", answer: false, explain: "Ringard signifie démodé, vieux et sans style." },
+      { text: "<strong>Piquer une tête</strong> signifie se cogner la tête contre le bord du bassin.", answer: false, explain: "C'est une expression familière qui veut dire plonger ou se baigner rapidement." },
+      { text: "<strong>Barrer la route</strong> à quelqu'un signifie l'empêcher de passer ou de continuer son chemin.", answer: true, explain: "C'est exact, barrer la route signifie bloquer l'accès ou le passage." }
+    ];
+
+    // VOCABULARY LEXICON LIST (22 items)
+    const VOCABULARY_LIST = [
+      { cap: "Barrer la route", term: "barrer la route", api: "[ba.ʁe la ʁut]", def: "Bloquer le passage à quelqu'un." },
+      { cap: "La saleté", term: "la saleté", api: "[la sal.te]", def: "État de ce qui n'est pas propre." },
+      { cap: "Piquer une tête", term: "piquer une tête", api: "[pi.ke yn tɛt]", def: "Expression familière signifiant se baigner ou plonger." },
+      { cap: "Ricaner", term: "ricaner", api: "[ʁi.ka.ne]", def: "Rire de façon moqueuse ou étouffée." },
+      { cap: "Se baigner", term: "se baigner", api: "[sə bɛ.ɲe]", def: "Entrer dans l'eau pour se rafraîchir ou nager." },
+      { cap: "Se tromper", term: "se tromper", api: "[sə tʁɔ̃.pe]", def: "Commettre une erreur, faire fausse route." },
+      { cap: "Un bermuda", term: "un bermuda", api: "[œ̃ bɛʁ.my.da]", def: "Short long arrivant jusqu'au genou." },
+      { cap: "Un maillot court", term: "un maillot court", api: "[œ̃ ma.jo kuʁ]", def: "Maillot de bain peu long sur les cuisses." },
+      { cap: "Un maillot de bain", term: "un maillot de bain", api: "[œ̃ ma.jo də bɛ̃]", def: "Vêtement réservé à la baignade." },
+      { cap: "Un maillot large", term: "un maillot large", api: "[œ̃ ma.jo laʁʒ]", def: "Maillot ample qui ne colle pas au corps." },
+      { cap: "Un maillot moulant", term: "un maillot moulant", api: "[œ̃ ma.jo mu.lɑ̃]", def: "Maillot ajusté et collant à la peau." },
+      { cap: "Un maillot neuf", term: "un maillot neuf", api: "[œ̃ ma.jo nœf]", def: "Maillot récent, jamais porté." },
+      { cap: "Un maillot ridicule", term: "un maillot ridicule", api: "[œ̃ ma.jo ʁi.di.kyl]", def: "Maillot bizarre qui suscite la moquerie." },
+      { cap: "Un maillot ringard", term: "un maillot ringard", api: "[œ̃ ma.jo ʁɛ̃.ɡaʁ]", def: "Maillot démodé, très vieux style." },
+      { cap: "Un maître-nageur", term: "un maître-nageur", api: "[œ̃ mɛtʁ na.ʒœʁ]", def: "Personne chargée de la surveillance et de la sécurité de la piscine." },
+      { cap: "Un modèle près du corps", term: "un modèle près du corps", api: "[œ̃ mɔ.dɛl pʁɛ dy kɔʁ]", def: "Coupe ajustée qui épouse les formes de la personne." },
+      { cap: "Un panneau", term: "un panneau", api: "[œ̃ pa.no]", def: "Support avec une inscription ou un dessin indiquant une règle." },
+      { cap: "Un short de bain", term: "un short de bain", api: "[œ̃ ʃɔʁt də bɛ̃]", def: "Short en matière synthétique porté pour la baignade." },
+      { cap: "Un slip de bain", term: "un slip de bain", api: "[œ̃ slip də bɛ̃]", def: "Maillot de bain masculin très court et ajusté." },
+      { cap: "Un terrain de camping", term: "un terrain de camping", api: "[œ̃ tɛ.ʁɛ̃ də kɑ̃.piŋ]", def: "Terrain aménagé pour accueillir des tentes et caravanes." },
+      { cap: "Une crasse", term: "une crasse", api: "[yn kʁas]", def: "Couche de saleté très importante et accumulée." },
+      { cap: "Une hygiène", term: "une hygiène", api: "[yn i.ʒjɛn]", def: "Ensemble des principes et des pratiques de propreté." }
+    ];
+
+    // GLOBAL SCORES & STATES
+    let scoreQuiz = 0;
+    let scoreMatching = 0;
+    let scoreFill = 0;
+    let scoreTF = 0;
+
+    let isHighlighted = false;
+    let currentQuizSet = [];
+    let matchedPairs = new Set();
+    let selectedWord = null;
+    let selectedDef = null;
+
+    // MAIN TAB SWITCHER FUNCTION
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+
+      const targetSection = document.getElementById(tabId);
+      const targetBtn = document.getElementById('btn-' + tabId);
+
+      if (targetSection) targetSection.classList.remove('hidden');
+      if (targetBtn) targetBtn.classList.add('active');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // SUB-GAME SWITCHER FUNCTION
+    function switchSubGame(gameName) {
+      document.querySelectorAll('.subgame-panel').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('.subtab-btn').forEach(btn => {
+        btn.classList.remove('active', 'bg-brand-terracotta', 'text-white');
+        btn.classList.add('bg-gray-100', 'text-brand-navy');
+      });
+
+      const targetSub = document.getElementById('subgame-' + gameName);
+      const targetBtn = document.getElementById('btn-subgame-' + gameName);
+
+      if (targetSub) targetSub.classList.remove('hidden');
+      if (targetBtn) {
+        targetBtn.classList.add('active');
+        targetBtn.classList.remove('bg-gray-100', 'text-brand-navy');
+      }
+    }
+
+    // SCORE UPDATE LOGIC
+    function updateGlobalScore() {
+      const totalScore = Math.min(100, Math.round(scoreQuiz + scoreMatching + scoreFill + scoreTF));
+      
+      const displayEl = document.getElementById('global-score-display');
+      const barEl = document.getElementById('global-progress-bar');
+      const modalScoreEl = document.getElementById('modal-score-val');
+
+      if (displayEl) displayEl.innerText = totalScore;
+      if (barEl) barEl.style.width = totalScore + '%';
+      if (modalScoreEl) modalScoreEl.innerText = totalScore;
+    }
+
+    // TRANSCRIPT & HIGHLIGHTING LOGIC
+    function renderTranscript() {
+      const container = document.getElementById('transcript-body');
+      if (!container) return;
+      let text = TRANSCRIPT_TEXT;
+
+      if (isHighlighted) {
+        const vocabPatterns = [
+          /terrain de camping/gi,
+          /shorts? de bain/gi,
+          /slips? de bain/gi,
+          /maillots? moulants?/gi,
+          /maillots? larges?/gi,
+          /maillots? courts?/gi,
+          /maillots? ringards?/gi,
+          /maillots? ridicules?/gi,
+          /maillots? neufs?/gi,
+          /maillots?/gi,
+          /bermudas?/gi,
+          /modèle près du corps/gi,
+          /hygiène/gi,
+          /saleté/gi,
+          /crasse/gi,
+          /maître-nageur|maitre-nageur|maître nageur/gi,
+          /panneau/gi,
+          /ricaner/gi,
+          /se tromper|me trompe/gi,
+          /se baigner|baigner/gi,
+          /piquer une tête/gi,
+          /barrer la route|barré la route/gi
+        ];
+
+        vocabPatterns.forEach(pattern => {
+          text = text.replace(pattern, match => `<mark class="highlight-vocab">${match}</mark>`);
+        });
+      }
+
+      const paragraphs = text.split('\n\n').map(p => `<p class="mb-4">${p.replace(/\n/g, '<br>')}</p>`).join('');
+      container.innerHTML = paragraphs;
+    }
+
+    function toggleVocabularyHighlight() {
+      isHighlighted = !isHighlighted;
+      const btnText = document.getElementById('highlight-btn-text');
+      if (btnText) {
+        btnText.innerText = isHighlighted ? "Désactiver le surlignage" : "Surligner le vocabulaire clé";
+      }
+      renderTranscript();
+    }
+
+    // QUIZ LOGIC
+    function generateQuizSet() {
+      const total = QUESTION_BANK.length;
+      const selectedIndices = [];
+      while (selectedIndices.length < 8) {
+        const rand = Math.floor(Math.random() * total);
+        if (!selectedIndices.includes(rand)) selectedIndices.push(rand);
+      }
+      
+      selectedIndices.sort((a, b) => a - b);
+      currentQuizSet = selectedIndices.map(idx => JSON.parse(JSON.stringify(QUESTION_BANK[idx])));
+
+      currentQuizSet.forEach(q => {
+        const originalCorrectText = q.options[q.correctIndex];
+        for (let i = q.options.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [q.options[i], q.options[j]] = [q.options[j], q.options[i]];
+        }
+        q.newCorrectIndex = q.options.indexOf(originalCorrectText);
+        q.userSelected = null;
+      });
+
+      scoreQuiz = 0;
+      updateGlobalScore();
+      renderQuizUI();
+    }
+
+    function renderQuizUI() {
+      const container = document.getElementById('quiz-questions-list');
+      if (!container) return;
+      container.innerHTML = '';
+
+      let answeredCount = 0;
+
+      currentQuizSet.forEach((q, idx) => {
+        if (q.userSelected !== null) answeredCount++;
+
+        const card = document.createElement('div');
+        card.className = "bg-brand-cream/50 p-5 rounded-2xl border border-brand-sage/30 space-y-4 shadow-sm";
+
+        const header = document.createElement('div');
+        header.className = "flex items-start justify-between gap-3";
+        header.innerHTML = `
+          <div class="flex items-center gap-3">
+            <span class="w-7 h-7 rounded-full bg-brand-navy text-white font-bold text-xs flex items-center justify-center shrink-0">
+              ${idx + 1}
+            </span>
+            <h3 class="font-bold text-brand-navy text-base sm:text-lg">${q.text}</h3>
+          </div>
+        `;
+        card.appendChild(header);
+
+        const optionsGrid = document.createElement('div');
+        optionsGrid.className = "grid grid-cols-1 sm:grid-cols-2 gap-2 pl-0 sm:pl-10";
+
+        q.options.forEach((optText, optIdx) => {
+          const btn = document.createElement('button');
+          btn.type = "button";
+          
+          let btnStyle = "bg-white hover:bg-brand-sage/10 text-brand-navy border-gray-200";
+          if (q.userSelected !== null) {
+            btn.disabled = true;
+            if (optIdx === q.newCorrectIndex) {
+              btnStyle = "bg-emerald-600 text-white font-bold border-emerald-600";
+            } else if (optIdx === q.userSelected && q.userSelected !== q.newCorrectIndex) {
+              btnStyle = "bg-rose-500 text-white font-bold border-rose-500";
+            } else {
+              btnStyle = "bg-gray-100 text-gray-400 border-gray-200 opacity-60";
+            }
+          }
+
+          btn.className = `w-full text-left px-4 py-3 rounded-xl border font-medium text-sm transition-all flex items-center justify-between ${btnStyle}`;
+          btn.innerHTML = `
+            <span>${optText}</span>
+            ${q.userSelected !== null && optIdx === q.newCorrectIndex ? '<i class="fas fa-check-circle"></i>' : ''}
+            ${q.userSelected !== null && optIdx === q.userSelected && q.userSelected !== q.newCorrectIndex ? '<i class="fas fa-times-circle"></i>' : ''}
+          `;
+
+          btn.onclick = () => answerQuestion(idx, optIdx);
+          optionsGrid.appendChild(btn);
+        });
+
+        card.appendChild(optionsGrid);
+
+        if (q.userSelected !== null) {
+          const isCorrect = q.userSelected === q.newCorrectIndex;
+          const fb = document.createElement('div');
+          fb.className = `mt-2 ml-0 sm:ml-10 p-3 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 ${
+            isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'
+          }`;
+          fb.innerHTML = isCorrect 
+            ? `<i class="fas fa-smile text-emerald-600 text-base"></i> Bravo ! Bonne réponse ! (+5 pts)`
+            : `<i class="fas fa-exclamation-triangle text-rose-600 text-base"></i> Dommage ! La bonne réponse était : <strong>${q.options[q.newCorrectIndex]}</strong>`;
+          card.appendChild(fb);
+        }
+
+        container.appendChild(card);
+      });
+
+      const countEl = document.getElementById('quiz-answered-count');
+      if (countEl) countEl.innerText = answeredCount;
+    }
+
+    function answerQuestion(qIndex, selectedOptIndex) {
+      if (currentQuizSet[qIndex].userSelected !== null) return;
+
+      currentQuizSet[qIndex].userSelected = selectedOptIndex;
+      if (selectedOptIndex === currentQuizSet[qIndex].newCorrectIndex) {
+        scoreQuiz += 5;
+      }
+
+      updateGlobalScore();
+      renderQuizUI();
+    }
+
+    // GAME 1: MATCHING PAIRS
+    function initMatchingGame() {
+      scoreMatching = 0;
+      matchedPairs.clear();
+      selectedWord = null;
+      selectedDef = null;
+
+      const wordsContainer = document.getElementById('matching-words-container');
+      const defsContainer = document.getElementById('matching-defs-container');
+      if (!wordsContainer || !defsContainer) return;
+
+      wordsContainer.innerHTML = '';
+      defsContainer.innerHTML = '';
+
+      const shuffledDefs = [...MATCHING_ITEMS].sort(() => Math.random() - 0.5);
+
+      MATCHING_ITEMS.forEach((item, idx) => {
+        const wBtn = document.createElement('button');
+        wBtn.id = `match-word-${idx}`;
+        wBtn.className = "w-full text-left p-3 rounded-xl border border-gray-200 bg-white font-semibold text-brand-navy hover:border-brand-terracotta transition-all text-xs sm:text-sm shadow-sm";
+        wBtn.innerText = item.word;
+        wBtn.onclick = () => selectMatchingWord(idx, item.word, wBtn);
+        wordsContainer.appendChild(wBtn);
+      });
+
+      shuffledDefs.forEach((item, idx) => {
+        const dBtn = document.createElement('button');
+        dBtn.id = `match-def-${idx}`;
+        dBtn.className = "w-full text-left p-3 rounded-xl border border-gray-200 bg-white font-normal text-gray-700 hover:border-brand-terracotta transition-all text-xs sm:text-sm shadow-sm";
+        dBtn.innerText = item.def;
+        dBtn.onclick = () => selectMatchingDef(item.word, dBtn);
+        defsContainer.appendChild(dBtn);
+      });
+
+      const fb = document.getElementById('matching-feedback');
+      if (fb) fb.innerText = '';
+    }
+
+    function selectMatchingWord(idx, word, btnEl) {
+      if (matchedPairs.has(word)) return;
+
+      document.querySelectorAll('#matching-words-container button').forEach(b => {
+        if (!b.disabled) b.className = "w-full text-left p-3 rounded-xl border border-gray-200 bg-white font-semibold text-brand-navy hover:border-brand-terracotta transition-all text-xs sm:text-sm shadow-sm";
+      });
+
+      btnEl.className = "w-full text-left p-3 rounded-xl border-2 border-brand-terracotta bg-brand-terracotta/10 font-bold text-brand-terracotta transition-all text-xs sm:text-sm shadow-sm";
+      selectedWord = { word, el: btnEl };
+      checkMatchingPair();
+    }
+
+    function selectMatchingDef(matchingWord, btnEl) {
+      if ([...matchedPairs].includes(matchingWord)) return;
+
+      document.querySelectorAll('#matching-defs-container button').forEach(b => {
+        if (!b.disabled) b.className = "w-full text-left p-3 rounded-xl border border-gray-200 bg-white font-normal text-gray-700 hover:border-brand-terracotta transition-all text-xs sm:text-sm shadow-sm";
+      });
+
+      btnEl.className = "w-full text-left p-3 rounded-xl border-2 border-brand-terracotta bg-brand-terracotta/10 font-bold text-brand-terracotta transition-all text-xs sm:text-sm shadow-sm";
+      selectedDef = { matchingWord, el: btnEl };
+      checkMatchingPair();
+    }
+
+    function checkMatchingPair() {
+      const fb = document.getElementById('matching-feedback');
+
+      if (selectedWord && selectedDef) {
+        if (selectedWord.word === selectedDef.matchingWord) {
+          fb.className = "min-h-[2.5rem] flex items-center justify-center font-bold text-sm text-center text-emerald-700 bg-emerald-100 rounded-xl p-2";
+          fb.innerText = "✨ Excellent ! Bonne association !";
+
+          selectedWord.el.disabled = true;
+          selectedDef.el.disabled = true;
+          selectedWord.el.className = "w-full text-left p-3 rounded-xl bg-emerald-600 text-white font-bold opacity-80 text-xs sm:text-sm cursor-not-allowed";
+          selectedDef.el.className = "w-full text-left p-3 rounded-xl bg-emerald-600 text-white font-bold opacity-80 text-xs sm:text-sm cursor-not-allowed";
+
+          matchedPairs.add(selectedWord.word);
+          scoreMatching += (25 / MATCHING_ITEMS.length);
+          updateGlobalScore();
+
+          selectedWord = null;
+          selectedDef = null;
+
+          if (matchedPairs.size === MATCHING_ITEMS.length) {
+            fb.innerText = "🎉 Félicitations ! Tu as relié tous les mots avec succès !";
+          }
+        } else {
+          fb.className = "min-h-[2.5rem] flex items-center justify-center font-bold text-sm text-center text-rose-700 bg-rose-100 rounded-xl p-2";
+          fb.innerText = "❌ Oups ! Ce n'est pas la bonne définition. Essaie encore !";
+
+          setTimeout(() => {
+            if (selectedWord && !selectedWord.el.disabled) {
+              selectedWord.el.className = "w-full text-left p-3 rounded-xl border border-gray-200 bg-white font-semibold text-brand-navy transition-all text-xs sm:text-sm shadow-sm";
+            }
+            if (selectedDef && !selectedDef.el.disabled) {
+              selectedDef.el.className = "w-full text-left p-3 rounded-xl border border-gray-200 bg-white font-normal text-gray-700 transition-all text-xs sm:text-sm shadow-sm";
+            }
+            selectedWord = null;
+            selectedDef = null;
+            fb.innerText = '';
+          }, 1200);
+        }
+      }
+    }
+
+    // GAME 2: FILL IN BLANKS
+    function initFillBlankGame() {
+      scoreFill = 0;
+      const container = document.getElementById('fillblank-questions-container');
+      if (!container) return;
+      container.innerHTML = '';
+
+      FILL_BLANK_ITEMS.forEach((item, idx) => {
+        const row = document.createElement('div');
+        row.className = "p-4 rounded-xl bg-brand-cream/50 border border-brand-sage/30 space-y-3";
+
+        const parts = item.sentence.split('____');
+        const shuffledOptions = [...item.options].sort(() => Math.random() - 0.5);
+        const selectOptions = ['-- Choisis un mot --', ...shuffledOptions].map(opt => `<option value="${opt}">${opt}</option>`).join('');
+
+        row.innerHTML = `
+          <div class="text-sm sm:text-base text-brand-navy font-medium leading-relaxed">
+            ${parts[0]}
+            <select id="fill-select-${idx}" onchange="checkFillBlank(${idx})" class="inline-block mx-1 px-3 py-1.5 rounded-lg border-2 border-brand-navy bg-white font-bold text-brand-terracotta focus:outline-none text-xs sm:text-sm shadow-sm">
+              ${selectOptions}
+            </select>
+            ${parts[1]}
+          </div>
+          <div id="fill-fb-${idx}" class="text-xs font-bold hidden"></div>
+        `;
+
+        container.appendChild(row);
+      });
+    }
+
+    function checkFillBlank(idx) {
+      const select = document.getElementById(`fill-select-${idx}`);
+      const fb = document.getElementById(`fill-fb-${idx}`);
+      if (!select || !fb) return;
+
+      const selectedVal = select.value;
+      const item = FILL_BLANK_ITEMS[idx];
+
+      fb.classList.remove('hidden', 'text-emerald-700', 'text-rose-700');
+
+      if (selectedVal === item.target) {
+        select.disabled = true;
+        select.className = "inline-block mx-1 px-3 py-1.5 rounded-lg border-2 border-emerald-600 bg-emerald-100 font-bold text-emerald-800 text-xs sm:text-sm";
+        fb.classList.add('text-emerald-700');
+        fb.innerHTML = `<i class="fas fa-check mr-1"></i> Bravo ! C'est parfaitement exact (+4 pts).`;
+        scoreFill += 4;
+        updateGlobalScore();
+      } else if (selectedVal !== '-- Choisis un mot --') {
+        fb.classList.add('text-rose-700');
+        fb.innerHTML = `<i class="fas fa-times mr-1"></i> Non, ce n'est pas le bon mot. Réessaie !`;
+      }
+    }
+
+    // GAME 3: TRUE / FALSE
+    function initTFGame() {
+      scoreTF = 0;
+      const container = document.getElementById('tf-questions-container');
+      if (!container) return;
+      container.innerHTML = '';
+
+      TF_ITEMS.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = "p-4 rounded-xl bg-brand-cream/50 border border-brand-sage/30 space-y-3";
+
+        card.innerHTML = `
+          <p class="text-sm sm:text-base text-brand-navy font-medium">${idx + 1}. ${item.text}</p>
+          <div class="flex items-center gap-3">
+            <button onclick="checkTFAnswer(${idx}, true)" id="btn-tf-${idx}-true" class="px-5 py-2 rounded-xl border border-gray-300 bg-white font-bold text-xs sm:text-sm text-brand-navy hover:bg-emerald-50 hover:border-emerald-500 transition-all">
+              Vrai
+            </button>
+            <button onclick="checkTFAnswer(${idx}, false)" id="btn-tf-${idx}-false" class="px-5 py-2 rounded-xl border border-gray-300 bg-white font-bold text-xs sm:text-sm text-brand-navy hover:bg-rose-50 hover:border-rose-500 transition-all">
+              Faux
+            </button>
+          </div>
+          <div id="tf-fb-${idx}" class="text-xs sm:text-sm font-semibold p-2.5 rounded-xl hidden"></div>
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    function checkTFAnswer(idx, userChoice) {
+      const item = TF_ITEMS[idx];
+      const btnTrue = document.getElementById(`btn-tf-${idx}-true`);
+      const btnFalse = document.getElementById(`btn-tf-${idx}-false`);
+      const fb = document.getElementById(`tf-fb-${idx}`);
+      if (!btnTrue || !btnFalse || !fb) return;
+
+      btnTrue.disabled = true;
+      btnFalse.disabled = true;
+
+      const isCorrect = userChoice === item.answer;
+
+      if (userChoice === true) {
+        btnTrue.className = isCorrect ? "px-5 py-2 rounded-xl bg-emerald-600 text-white font-bold text-xs sm:text-sm" : "px-5 py-2 rounded-xl bg-rose-500 text-white font-bold text-xs sm:text-sm";
+        btnFalse.className = "px-5 py-2 rounded-xl border bg-gray-100 text-gray-400 text-xs sm:text-sm opacity-50";
+      } else {
+        btnFalse.className = isCorrect ? "px-5 py-2 rounded-xl bg-emerald-600 text-white font-bold text-xs sm:text-sm" : "px-5 py-2 rounded-xl bg-rose-500 text-white font-bold text-xs sm:text-sm";
+        btnTrue.className = "px-5 py-2 rounded-xl border bg-gray-100 text-gray-400 text-xs sm:text-sm opacity-50";
+      }
+
+      fb.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-800', 'bg-rose-100', 'text-rose-800');
+      if (isCorrect) {
+        fb.classList.add('bg-emerald-100', 'text-emerald-800');
+        fb.innerHTML = `<i class="fas fa-check-circle text-emerald-600 mr-1"></i> ${item.explain} (+3.75 pts)`;
+        scoreTF += 3.75;
+        updateGlobalScore();
+      } else {
+        fb.classList.add('bg-rose-100', 'text-rose-800');
+        fb.innerHTML = `<i class="fas fa-times-circle text-rose-600 mr-1"></i> Oups ! ${item.explain}`;
+      }
+    }
+
+    // LEXICON & AUDIO PRONUNCIATION
+    function renderLexicon() {
+      const container = document.getElementById('lexique-grid');
+      if (!container) return;
+      container.innerHTML = '';
+
+      const sorted = [...VOCABULARY_LIST].sort((a, b) => a.cap.localeCompare(b.cap, 'fr', { sensitivity: 'base' }));
+
+      sorted.forEach((item) => {
+        const card = document.createElement('div');
+        card.className = "p-4 rounded-xl bg-brand-cream/60 border border-brand-sage/20 flex flex-col justify-between space-y-2 shadow-sm hover:border-brand-terracotta transition-colors";
+
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <h4 class="font-bold text-brand-navy text-base">${item.cap}</h4>
+              <button 
+                onclick="speakWord('${item.term.replace(/'/g, "\\'")}')" 
+                class="w-8 h-8 rounded-full bg-brand-terracotta/10 text-brand-terracotta hover:bg-brand-terracotta hover:text-white transition-colors flex items-center justify-center text-xs shrink-0" 
+                title="Écouter la prononciation">
+                <i class="fas fa-volume-up"></i>
+              </button>
+            </div>
+            <div class="text-xs font-mono text-brand-sage font-medium mb-2">${item.api}</div>
+            <p class="text-xs text-gray-700 leading-relaxed">${item.def}</p>
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    function speakWord(text) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'fr-FR';
+        utterance.rate = 0.9;
+        window.speechSynthesis.speak(utterance);
+      }
+    }
+
+    // LEADERBOARD MODAL & LOCAL STORAGE
+    function openLeaderboardModal() {
+      const modal = document.getElementById('leaderboard-modal');
+      if (modal) modal.classList.remove('hidden');
+      loadLeaderboard();
+    }
+
+    function closeLeaderboardModal() {
+      const modal = document.getElementById('leaderboard-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function savePlayerScore() {
+      const nameInput = document.getElementById('player-name-input');
+      if (!nameInput) return;
+      const name = nameInput.value.trim();
+      if (!name) return;
+
+      const currentScore = Math.min(100, Math.round(scoreQuiz + scoreMatching + scoreFill + scoreTF));
+      let scores = JSON.parse(localStorage.getItem('fle_scores') || '[]');
+      
+      scores.push({ name, score: currentScore, date: new Date().toLocaleDateString('fr-FR') });
+      scores.sort((a, b) => b.score - a.score);
+      scores = scores.slice(0, 5);
+
+      localStorage.setItem('fle_scores', JSON.stringify(scores));
+      nameInput.value = '';
+      loadLeaderboard();
+    }
+
+    function loadLeaderboard() {
+      const container = document.getElementById('leaderboard-list');
+      if (!container) return;
+      const scores = JSON.parse(localStorage.getItem('fle_scores') || '[{"name":"Théo","score":95,"date":"Aujourd\'hui"},{"name":"Elena","score":85,"date":"Aujourd\'hui"}]');
+
+      if (scores.length === 0) {
+        container.innerHTML = '<p class="text-xs text-gray-400 text-center py-2">Aucun score enregistré pour l\'instant.</p>';
+        return;
+      }
+
+      container.innerHTML = scores.map((item, idx) => `
+        <div class="flex items-center justify-between p-2.5 rounded-lg ${idx === 0 ? 'bg-amber-50 border border-amber-200' : 'bg-gray-50'} text-xs">
+          <div class="flex items-center gap-2">
+            <span class="font-bold text-gray-500 w-4">${idx + 1}.</span>
+            <span class="font-bold text-brand-navy">${item.name}</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="text-brand-terracotta font-extrabold">${item.score} pts</span>
+            <span class="text-[10px] text-gray-400">${item.date}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // INITIALIZATION ON LOAD
+    window.onload = function() {
+      renderTranscript();
+      generateQuizSet();
+      initMatchingGame();
+      initFillBlankGame();
+      initTFGame();
+      renderLexicon();
+      loadLeaderboard();
+      updateGlobalScore();
+    };
+  </script>
+</body>
+</html>
